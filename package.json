@@ -1,0 +1,13 @@
+{
+  "name": "cogito",
+  "private": true,
+  "description": "Cogito : une pensée par jour, chronométrée, et un classement commun (Le Cercle).",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler pages dev public --d1 DB --binding ADMIN_NAME=Testeur --binding START_DAY=2026-11-29",
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.1"
+  }
+}
