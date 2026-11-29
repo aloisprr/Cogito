@@ -1,0 +1,508 @@
+[
+ {
+  "famille": "Rébus",
+  "difficulte": 2,
+  "enonce": "Ces deux objets, lus à voix haute, forment le nom d'un philosophe. Lequel ?",
+  "precision": null,
+  "reponse_affichee": "Descartes",
+  "reponses": [
+   "descartes",
+   "rene descartes"
+  ],
+  "etapes": [
+   "Nomme chaque objet : un dé, puis des cartes.",
+   "Dis-les à la suite : « dé-cartes ».",
+   "On entend Descartes, l'auteur de « Je pense, donc je suis », d'où vient le nom Cogito."
+  ],
+  "visuel": "vRebus",
+  "visuel_solution": null
+ },
+ {
+  "famille": "Symboles",
+  "difficulte": 3,
+  "enonce": "Chaque symbole vaut toujours le même nombre. Combien vaut la dernière ligne ?",
+  "precision": null,
+  "reponse_affichee": "15",
+  "reponses": [
+   "15",
+   "quinze"
+  ],
+  "etapes": [
+   "Ligne 1 : trois ronds font 30, donc un rond vaut 10.",
+   "Ligne 2 : 10 + deux triangles = 20, donc un triangle vaut 5.",
+   "Ligne 3 : 5 + deux carrés = 9, donc un carré vaut 2.",
+   "Dernière ligne : 2 × 10 − 5 = 20 − 5 = 15."
+  ],
+  "visuel": "vSymbols",
+  "visuel_solution": "sSymbols"
+ },
+ {
+  "famille": "Géométrie",
+  "difficulte": 3,
+  "enonce": "Combien de triangles en tout, petits et grands, peux-tu tracer en suivant les traits de cette figure ?",
+  "precision": null,
+  "reponse_affichee": "30",
+  "reponses": [
+   "30",
+   "trente"
+  ],
+  "etapes": [
+   "Tout triangle de la figure a sa pointe au sommet (point orange). Ses deux côtés sont deux des 5 traits qui partent du sommet, et sa base est un des 3 traits horizontaux.",
+   "Choisir 2 traits parmi 5 : 10 façons (4 + 3 + 2 + 1).",
+   "Pour chacune, 3 bases possibles : 10 × 3 = 30 triangles.",
+   "Exemple surligné : deux traits du sommet et la base du milieu."
+  ],
+  "visuel": "vTriangles",
+  "visuel_solution": "sTriangles"
+ },
+ {
+  "famille": "Miroir",
+  "difficulte": 4,
+  "enonce": "Cette horloge sans chiffres est vue dans un miroir. Le trait orange marque midi. Quelle heure est-il vraiment ?",
+  "precision": "Réponds au format 9h00.",
+  "reponse_affichee": "9h35",
+  "reponses": [
+   "9h35",
+   "09h35",
+   "9:35",
+   "09:35",
+   "21h35",
+   "21:35"
+  ],
+  "etapes": [
+   "Dans le miroir, on lit 2 h 25 : la petite aiguille est entre 2 et 3, la grande sur le 5.",
+   "Un miroir inverse la gauche et la droite. Midi reste en haut, mais le 3 passe à gauche et le 9 à droite.",
+   "Retourné, la grande aiguille passe du 5 au 7 (35 min) et la petite d'entre 2 et 3 à entre 9 et 10.",
+   "Il est 9 h 35. Astuce : l'heure réelle est 12 h moins l'heure lue (12 h − 2 h 25 = 9 h 35)."
+  ],
+  "visuel": "vMirror",
+  "visuel_solution": "sMirror"
+ },
+ {
+  "famille": "Allumettes",
+  "difficulte": 4,
+  "enonce": "Déplace une seule allumette pour que le calcul soit juste. Quel calcul obtiens-tu ?",
+  "precision": "Le signe = ne bouge pas. Écris ta réponse comme 1+1=2.",
+  "reponse_affichee": "7-5=2",
+  "reponses": [
+   "7-5=2",
+   "7−5=2"
+  ],
+  "etapes": [
+   "Le + est fait de deux allumettes. Si on retire la verticale, il devient un −.",
+   "On pose cette allumette à plat en haut du 1, qui devient un 7.",
+   "On obtient 7 − 5 = 2, ce qui est juste.",
+   "Un programme a testé tous les déplacements possibles : c'est la seule solution."
+  ],
+  "visuel": "vMatch",
+  "visuel_solution": "sMatch"
+ },
+ {
+  "famille": "Chemins",
+  "difficulte": 4,
+  "enonce": "En avançant seulement vers la droite ou vers le haut, le long des traits, combien de chemins différents vont de A à B sans passer par le point orange ?",
+  "precision": null,
+  "reponse_affichee": "34",
+  "reponses": [
+   "34",
+   "trente-quatre"
+  ],
+  "etapes": [
+   "Méthode : à chaque croisement, on écrit le nombre de façons d'y arriver.",
+   "Ce nombre est la somme du croisement juste à gauche et de celui juste en dessous, puisqu'on n'arrive que par là.",
+   "Le point orange vaut 0, puisqu'on ne peut pas y passer.",
+   "En remplissant la grille de proche en proche, B reçoit 34."
+  ],
+  "visuel": "vPaths",
+  "visuel_solution": "sPaths"
+ },
+ {
+  "famille": "Déduction",
+  "difficulte": 5,
+  "enonce": "Ada, Blaise et Camille disent soit toujours vrai, soit toujours faux. Ada : « Blaise et Camille sont pareils : tous deux sincères ou tous deux menteurs. » Blaise : « Ada ment. » Camille : « Un seul de nous trois ment. » Qui ment à coup sûr ?",
+  "precision": null,
+  "reponse_affichee": "Camille",
+  "reponses": [
+   "camille"
+  ],
+  "etapes": [
+   "Blaise dit qu'Ada ment : ils ne peuvent pas être tous deux sincères, ni tous deux menteurs. L'un des deux ment, l'autre non.",
+   "Supposons Camille sincère. Alors il n'y a qu'un menteur, Ada ou Blaise.",
+   "Si c'est Blaise qui ment : Blaise menteur et Camille sincère ne sont pas pareils, donc Ada aurait dit faux alors qu'elle est sincère. Impossible.",
+   "Si c'est Ada qui ment : Blaise et Camille sont sincères tous les deux, donc Ada aurait dit vrai alors qu'elle ment. Impossible.",
+   "Donc Camille ment. Il reste deux cas possibles pour Ada et Blaise, mais Camille ment dans les deux."
+  ],
+  "visuel": null,
+  "visuel_solution": "sLiars"
+ },
+ {
+  "famille": "Patron de cube",
+  "difficulte": 4,
+  "enonce": "On plie ce patron pour former un cube, lettres à l'extérieur. Quelle lettre se retrouve sur la face opposée au D ?",
+  "precision": null,
+  "reponse_affichee": "C",
+  "reponses": [
+   "c",
+   "la lettre c"
+  ],
+  "etapes": [
+   "Pose S au sol. E se relève au fond, C se relève à droite.",
+   "D est collé à gauche de E : il se rabat pour former la face de gauche.",
+   "A est collé à C : il se rabat devant. R, collé à A, se rabat sur le dessus.",
+   "Résultat : D est à gauche et C à droite, face à face. De même, E (fond) fait face à A (devant), et S (sol) à R (dessus). Vérifié par un pliage simulé."
+  ],
+  "visuel": "vCube",
+  "visuel_solution": "sCube"
+ },
+ {
+  "famille": "Engrenages",
+  "difficulte": 4,
+  "enonce": "A tourne dans le sens des aiguilles d'une montre. Dans quel sens tourne F ?",
+  "precision": "Réponds horaire, antihoraire ou bloqué.",
+  "reponse_affichee": "Bloqué",
+  "reponses": [
+   "bloque",
+   "bloqué",
+   "il est bloque",
+   "aucun",
+   "aucun sens",
+   "ne tourne pas",
+   "il ne tourne pas",
+   "immobile",
+   "impossible"
+  ],
+  "etapes": [
+   "Deux engrenages qui se touchent tournent en sens contraire.",
+   "A tourne dans le sens horaire, donc B antihoraire, C horaire, D antihoraire.",
+   "E touche C et D. Il devrait tourner antihoraire à cause de C et horaire à cause de D. C'est impossible.",
+   "Trois engrenages qui se touchent deux à deux se bloquent : le mécanisme entier, A compris, ne peut pas tourner. F reste immobile."
+  ],
+  "visuel": "vGears",
+  "visuel_solution": "sGears"
+ },
+ {
+  "famille": "Repère",
+  "difficulte": 4,
+  "enonce": "Pars de l'origine (cercle orange). Fais ces déplacements, chacun à partir du point précédent, et note la lettre à chaque arrêt : (+1,+2) (+2,0) (−2,+1) (0,−2) (+3,+1) (−2,−1) (+1,+2). Quel mot obtiens-tu ?",
+  "precision": "(+1,+2) veut dire 1 vers la droite, 2 vers le haut.",
+  "reponse_affichee": "ORIGINE",
+  "reponses": [
+   "origine",
+   "l origine"
+  ],
+  "etapes": [
+   "(0,0) → (1,2) : O",
+   "(1,2) → (3,2) : R",
+   "(3,2) → (1,3) : I",
+   "(1,3) → (1,1) : G",
+   "(1,1) → (4,2) : I",
+   "(4,2) → (2,1) : N",
+   "(2,1) → (3,3) : E. Le mot est ORIGINE, le point de départ de tout repère de Descartes."
+  ],
+  "visuel": "vCoords",
+  "visuel_solution": "sCoords"
+ },
+ {
+  "famille": "Déduction",
+  "difficulte": 5,
+  "enonce": "Quatre penseurs ont fini la pensée du jour l'un après l'autre. Chacun buvait une boisson différente : café, thé, eau ou jus. Le buveur de café a fini juste avant Chloé. Anne n'a pas fini première et ne boit pas d'eau. Bruno a fini deux places derrière le buveur de jus. David a fini avant Anne. Le dernier boit de l'eau. Chloé ne boit pas de jus. Qui boit du thé ?",
+  "precision": null,
+  "reponse_affichee": "Anne",
+  "reponses": [
+   "anne"
+  ],
+  "etapes": [
+   "Bruno a fini deux places derrière quelqu'un : il est 3e ou 4e.",
+   "Anne n'est pas première et David a fini avant elle. Donc le 1er est David.",
+   "Si Bruno était 4e, le jus serait 2e. Chloé ne boit pas de jus, elle serait donc 3e, et le café devrait être 2e, place déjà prise par le jus. Impossible. Donc Bruno est 3e et le jus est 1er : David boit du jus.",
+   "Il reste les places 2 et 4 pour Anne et Chloé. Le dernier boit de l'eau, et Anne ne boit pas d'eau : Chloé est 4e avec l'eau, Anne 2e.",
+   "Le café a fini juste avant Chloé : c'est Bruno. Il reste le thé pour Anne."
+  ],
+  "visuel": null,
+  "visuel_solution": "sDrinks"
+ },
+ {
+  "famille": "Mots",
+  "difficulte": 1,
+  "enonce": "Je suis au début de la nuit et à la fin du matin. Qui suis-je ?",
+  "precision": null,
+  "reponse_affichee": "N",
+  "reponses": [
+   "n",
+   "la lettre n",
+   "lettre n"
+  ],
+  "etapes": [
+   "Regarde les lettres plutôt que le sens.",
+   "« Nuit » commence par N.",
+   "« Matin » finit par N. La réponse est la lettre N."
+  ],
+  "visuel": null,
+  "visuel_solution": null
+ },
+ {
+  "famille": "Charade",
+  "difficulte": 1,
+  "enonce": "Mon premier ronronne. Mon second coule du robinet. Mon tout abrite un roi.",
+  "precision": null,
+  "reponse_affichee": "château",
+  "reponses": [
+   "chateau",
+   "un chateau",
+   "le chateau"
+  ],
+  "etapes": [
+   "Ce qui ronronne : un chat.",
+   "Ce qui coule du robinet : de l'eau.",
+   "Chat + eau = château, la demeure d'un roi."
+  ],
+  "visuel": null,
+  "visuel_solution": null
+ },
+ {
+  "famille": "Suite",
+  "difficulte": 2,
+  "enonce": "Quel nombre vient ensuite : 2, 6, 12, 20, 30, … ?",
+  "precision": null,
+  "reponse_affichee": "42",
+  "reponses": [
+   "42"
+  ],
+  "etapes": [
+   "Calcule les écarts : +4, +6, +8, +10.",
+   "L'écart augmente de 2 à chaque fois : le suivant est +12.",
+   "30 + 12 = 42."
+  ],
+  "visuel": null,
+  "visuel_solution": null
+ },
+ {
+  "famille": "Calendrier",
+  "difficulte": 2,
+  "enonce": "Si avant-hier était samedi, quel jour serons-nous après-demain ?",
+  "precision": null,
+  "reponse_affichee": "mercredi",
+  "reponses": [
+   "mercredi"
+  ],
+  "etapes": [
+   "Avant-hier, c'est il y a 2 jours : samedi + 2 jours = lundi. Aujourd'hui est lundi.",
+   "Après-demain, c'est dans 2 jours : lundi + 2 jours = mercredi."
+  ],
+  "visuel": null,
+  "visuel_solution": null
+ },
+ {
+  "famille": "Mots",
+  "difficulte": 3,
+  "enonce": "Quel mot complète ces trois expressions : boîte aux …, papier à …, homme de … ?",
+  "precision": null,
+  "reponse_affichee": "lettres",
+  "reponses": [
+   "lettres",
+   "lettre"
+  ],
+  "etapes": [
+   "Boîte aux lettres.",
+   "Papier à lettres.",
+   "Homme de lettres, c'est-à-dire un écrivain. Le mot commun est « lettres »."
+  ],
+  "visuel": null,
+  "visuel_solution": null
+ },
+ {
+  "famille": "Logique",
+  "difficulte": 3,
+  "enonce": "Trois boîtes, une seule contient la clé. Sur la rouge : « La clé est ici. » Sur la verte : « La clé n'est pas ici. » Sur la bleue : « La clé n'est pas dans la rouge. » Une seule des trois phrases est vraie. Où est la clé ?",
+  "precision": "Réponds par la couleur.",
+  "reponse_affichee": "verte",
+  "reponses": [
+   "verte",
+   "vert",
+   "boite verte",
+   "la verte"
+  ],
+  "etapes": [
+   "Teste chaque boîte et compte les phrases vraies.",
+   "Clé dans la rouge : rouge vraie, verte vraie. Deux phrases vraies, c'est exclu.",
+   "Clé dans la bleue : verte vraie, bleue vraie. Deux phrases vraies, exclu.",
+   "Clé dans la verte : seule la bleue dit vrai. C'est la bonne."
+  ],
+  "visuel": null,
+  "visuel_solution": null
+ },
+ {
+  "famille": "Déduction",
+  "difficulte": 4,
+  "enonce": "Cinq amis font la queue devant un guichet. Inès est la dernière. Marc est juste devant Inès. Paul est juste devant Zoé. Léo n'est pas le premier. Qui est 3e ?",
+  "precision": null,
+  "reponse_affichee": "Léo",
+  "reponses": [
+   "leo"
+  ],
+  "etapes": [
+   "Inès est 5e, Marc juste devant elle : 4e.",
+   "Il reste les places 1, 2, 3 pour Paul, Zoé et Léo. Paul et Zoé se suivent : 1-2 ou 2-3.",
+   "S'ils étaient 2e et 3e, Léo serait 1er, ce qui est interdit.",
+   "Donc Paul 1er, Zoé 2e, Léo 3e."
+  ],
+  "visuel": null,
+  "visuel_solution": null
+ },
+ {
+  "famille": "Calcul",
+  "difficulte": 2,
+  "enonce": "Un livre et un marque-page coûtent 11 € en tout. Le livre coûte 10 € de plus que le marque-page. Combien coûte le marque-page ?",
+  "precision": "Réponds en centimes, par exemple 75.",
+  "reponse_affichee": "50",
+  "reponses": [
+   "50",
+   "50 centimes",
+   "0,50",
+   "0,5",
+   "0.5",
+   "0.50"
+  ],
+  "etapes": [
+   "Le réflexe est de répondre 1 €. Mais alors le livre coûterait 11 €, et le total 12 €.",
+   "Appelle m le prix du marque-page. Le livre coûte m + 10.",
+   "m + (m + 10) = 11, donc 2m = 1 et m = 0,50 €.",
+   "Vérification : 0,50 € + 10,50 € = 11 €."
+  ],
+  "visuel": null,
+  "visuel_solution": null
+ },
+ {
+  "famille": "Anagramme",
+  "difficulte": 2,
+  "enonce": "Avec toutes les lettres du mot ORANGE, forme un mot qui désigne le cœur, le foie ou un rein.",
+  "precision": null,
+  "reponse_affichee": "organe",
+  "reponses": [
+   "organe",
+   "un organe"
+  ],
+  "etapes": [
+   "Le cœur, le foie et un rein sont des organes.",
+   "O-R-A-N-G-E et O-R-G-A-N-E utilisent exactement les mêmes lettres."
+  ],
+  "visuel": null,
+  "visuel_solution": null
+ },
+ {
+  "famille": "Suite",
+  "difficulte": 2,
+  "enonce": "Quel nombre vient ensuite : 3, 5, 9, 17, 33, … ?",
+  "precision": null,
+  "reponse_affichee": "65",
+  "reponses": [
+   "65"
+  ],
+  "etapes": [
+   "Les écarts sont +2, +4, +8, +16 : ils doublent à chaque fois.",
+   "Le suivant est +32 : 33 + 32 = 65.",
+   "Autre façon de voir : chaque nombre est le double du précédent moins 1 (33 × 2 − 1 = 65)."
+  ],
+  "visuel": null,
+  "visuel_solution": null
+ },
+ {
+  "famille": "Comptage",
+  "difficulte": 3,
+  "enonce": "Tu numérotes les pages d'un livre de 1 à 100. Combien de fois écris-tu le chiffre 9 ?",
+  "precision": null,
+  "reponse_affichee": "20",
+  "reponses": [
+   "20",
+   "vingt"
+  ],
+  "etapes": [
+   "Le 9 en chiffre des unités : 9, 19, 29, … 99. Cela fait 10 fois.",
+   "Le 9 en chiffre des dizaines : 90, 91, … 99. Encore 10 fois.",
+   "99 compte deux fois, une dans chaque liste, et c'est normal : il contient deux 9.",
+   "Total : 10 + 10 = 20."
+  ],
+  "visuel": null,
+  "visuel_solution": null
+ },
+ {
+  "famille": "Âges",
+  "difficulte": 3,
+  "enonce": "Aujourd'hui, Léa a trois fois l'âge de son frère. Dans 10 ans, elle n'aura plus que le double de son âge. Quel âge a Léa aujourd'hui ?",
+  "precision": null,
+  "reponse_affichee": "30",
+  "reponses": [
+   "30",
+   "30 ans",
+   "trente"
+  ],
+  "etapes": [
+   "Appelle f l'âge du frère. Léa a 3f.",
+   "Dans 10 ans : Léa aura 3f + 10, son frère f + 10.",
+   "3f + 10 = 2 × (f + 10), donc 3f + 10 = 2f + 20 et f = 10.",
+   "Léa a 3 × 10 = 30 ans. Dans 10 ans : 40 et 20, c'est bien le double."
+  ],
+  "visuel": null,
+  "visuel_solution": null
+ },
+ {
+  "famille": "Logique",
+  "difficulte": 4,
+  "enonce": "9 billes identiques, dont une un peu plus lourde, et une balance à deux plateaux. Combien de pesées faut-il au minimum pour être sûr de trouver la lourde ?",
+  "precision": null,
+  "reponse_affichee": "2",
+  "reponses": [
+   "2",
+   "deux"
+  ],
+  "etapes": [
+   "Fais 3 groupes de 3 billes. Pèse un groupe contre un autre.",
+   "Si un plateau penche, la lourde est dans ce groupe. Sinon, elle est dans le troisième.",
+   "Dans le bon groupe, pèse 1 bille contre 1 bille : celle qui penche est la lourde, et en cas d'équilibre, c'est la troisième.",
+   "2 pesées suffisent toujours, et une seule ne peut pas départager 9 billes."
+  ],
+  "visuel": null,
+  "visuel_solution": null
+ },
+ {
+  "famille": "Géométrie",
+  "difficulte": 5,
+  "enonce": "Il est 3 h 15. Quel angle, en degrés, forment les deux aiguilles de l'horloge ?",
+  "precision": "Réponds en degrés, par exemple 12,5.",
+  "reponse_affichee": "7,5",
+  "reponses": [
+   "7,5",
+   "7.5",
+   "7,5 degres"
+  ],
+  "etapes": [
+   "La grande aiguille est pile sur le 3.",
+   "La petite aiguille ne reste pas sur le 3 : en un quart d'heure, elle avance d'un quart de l'écart entre le 3 et le 4.",
+   "Entre deux chiffres, il y a 30°. Un quart de 30°, c'est 7,5°.",
+   "L'angle entre les deux aiguilles est donc 7,5°."
+  ],
+  "visuel": null,
+  "visuel_solution": null
+ },
+ {
+  "famille": "Âges",
+  "difficulte": 5,
+  "enonce": "J'ai deux fois l'âge que tu avais quand j'avais l'âge que tu as. Quand tu auras mon âge, nous aurons 63 ans à nous deux. Quel âge ai-je ?",
+  "precision": null,
+  "reponse_affichee": "28",
+  "reponses": [
+   "28",
+   "28 ans",
+   "vingt-huit"
+  ],
+  "etapes": [
+   "Appelle m mon âge et t le tien. L'écart entre nous est m − t, et il ne change jamais.",
+   "« Quand j'avais l'âge que tu as », c'était il y a m − t ans. Tu avais alors t − (m − t) = 2t − m.",
+   "« J'ai deux fois cet âge » : m = 2 × (2t − m), donc 3m = 4t.",
+   "« Quand tu auras mon âge », j'aurai m + (m − t). Ensemble : m + 2m − t = 63, donc 3m − t = 63.",
+   "Avec t = 3m/4 : 3m − 3m/4 = 63, donc m = 28 (et tu as 21 ans)."
+  ],
+  "visuel": null,
+  "visuel_solution": null
+ }
+]

@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cogito</title>
+<meta name="description" content="Une pensée par jour. Le plus rapide mène le Cercle.">
+<meta name="theme-color" content="#2D3CF0">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cogito">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one-screen phone app on graph paper (Descartes' coordinate plane). Cobalt ink for everything you touch, orange "spark" kept for the clock, doubts and the win. Bottom tab bar. */
+:root{
+  --paper:#F3F5FB; --surface:#FFFFFF; --ink:#0E1430; --muted:#5A6180; --grid:rgba(45,60,240,.07); --line:#DDE1F0;
+  --cobalt:#2D3CF0; --cobalt-press:#1F2BC0; --signal:#FF5A36; --on-cobalt:#FFFFFF; --soft:rgba(45,60,240,.08); --match:#C99A5B;
+  --display:"Sora", "Avenir Next", system-ui, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0A0E22; --surface:#121735; --ink:#E8EBFA; --muted:#9AA2C8; --grid:rgba(125,136,255,.08); --line:#252B52;
+  --cobalt:#6F7BFF; --cobalt-press:#5560E0; --signal:#FF7A5C; --on-cobalt:#0A0E22; --soft:rgba(111,123,255,.12); --match:#D9B07A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0A0E22; --surface:#121735; --ink:#E8EBFA; --muted:#9AA2C8; --grid:rgba(125,136,255,.08); --line:#252B52;
+  --cobalt:#6F7BFF; --cobalt-press:#5560E0; --signal:#FF7A5C; --on-cobalt:#0A0E22; --soft:rgba(111,123,255,.12); --match:#D9B07A; color-scheme:dark}
+html,body{height:100%;background-color:var(--paper);color:var(--ink)}
+body{font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;background-attachment:fixed}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+.app{box-sizing:border-box;max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));
+  padding-block:16px calc(118px + env(safe-area-inset-bottom,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
+.wm{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.04em;display:flex;align-items:center;color:var(--ink);line-height:1}
+.wm svg{width:32px;height:32px;margin-left:-3px;margin-top:3px}
+.right{display:flex;align-items:center;gap:8px;min-width:0}
+.chipd{font-family:var(--mono);font-size:11px;padding:4px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted);background:var(--surface);white-space:nowrap}
+.me{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:.8rem;font-weight:600;cursor:pointer;max-width:130px}
+.me .av{width:22px;height:22px;border-radius:50%;background:var(--cobalt);color:var(--on-cobalt);display:grid;place-items:center;font-family:var(--display);font-size:.7rem;font-weight:800;flex:none}
+.me span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.view{display:flex;flex-direction:column;gap:20px;flex:1}
+h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.num{font-family:var(--mono);font-size:12px;color:var(--cobalt);letter-spacing:.08em;text-transform:uppercase;margin:0}
+.big{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,8.5vw,2.4rem);line-height:1.08;letter-spacing:-.03em;margin:0}
+.lede{color:var(--muted);margin:0;max-width:36ch}
+.fine{font-size:.85rem;color:var(--muted);margin:0}
+.center{text-align:center}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:17px;background:var(--cobalt);color:var(--on-cobalt);font-family:var(--display);font-weight:600;font-size:1.05rem;cursor:pointer;transition:background .12s, transform .08s}
+.btn:active{background:var(--cobalt-press);transform:scale(.985)}
+.btn:disabled{opacity:.5}
+.ghost{display:block;width:100%;border:1.5px solid var(--line);background:var(--surface);border-radius:16px;padding:15px;font-family:var(--display);font-weight:600;cursor:pointer;color:var(--ink)}
+input[type=text],input[type=password]{box-sizing:border-box;width:100%;font:inherit;font-size:1.1rem;padding:15px 16px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+input[type=text]::placeholder,input[type=password]::placeholder{color:var(--muted);opacity:.75}
+input[type=text]:focus,input[type=password]:focus{outline:none;border-color:var(--cobalt)}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat b{font-family:var(--mono);font-weight:700;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.stat small{font-size:.78rem;color:var(--muted)}
+.axes{display:flex;justify-content:center}
+.axes svg{width:120px;height:120px}
+
+/* Welcome */
+.hero{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.hero .mark{width:88px;height:88px;border-radius:22.5%;box-shadow:0 10px 28px rgba(45,60,240,.28)}
+.hero .word{font-family:var(--display);font-weight:800;font-size:clamp(3rem,15vw,4.2rem);letter-spacing:-.045em;line-height:.95}
+.hero .word i{font-style:normal;color:var(--signal)}
+.rules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.rules li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;font-size:.95rem}
+.rules i{font-style:normal;width:34px;height:34px;border-radius:10px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:.8rem;color:var(--cobalt)}
+
+/* Game */
+.gametop{display:flex;justify-content:space-between;align-items:center}
+.doubts{font-family:var(--mono);font-size:11px;padding:4px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted);background:var(--surface)}
+.doubts.on{color:var(--signal);border-color:var(--signal)}
+.clockwrap{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;padding:6px 0 10px;text-align:center;background:linear-gradient(var(--paper) 75%, transparent)}
+.clock{font-family:var(--mono);font-weight:700;font-size:clamp(3rem,15vw,3.8rem);color:var(--signal);font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1}
+.clock + small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.riddle{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;font-size:clamp(1.1rem,4.8vw,1.25rem);line-height:1.45;margin:0;text-wrap:pretty}
+.answer{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.answer input{border-color:var(--cobalt)}
+.doubt{font-family:var(--mono);font-size:.8rem;color:var(--signal);text-align:center;min-height:1.4em;margin:0}
+.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.float{position:fixed;left:50%;top:30%;transform:translateX(-50%);font-family:var(--mono);font-weight:700;font-size:1.8rem;color:var(--signal);pointer-events:none;animation:up 1s forwards;z-index:30}
+@keyframes up{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-60px)}}
+
+/* Countdown */
+.count{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.count b{font-family:var(--display);font-weight:800;font-size:8rem;color:var(--cobalt);animation:pop .7s ease-out}
+.count b.go{color:var(--signal);font-size:3rem}
+@keyframes pop{from{transform:scale(1.5);opacity:0}30%{opacity:1}to{transform:scale(1)}}
+
+/* Result */
+.win{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,6.5vw,1.8rem);line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.win em{font-style:normal;color:var(--signal)}
+.timecard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:end}
+.timecard .t{font-family:var(--mono);font-weight:700;font-size:2.4rem;color:var(--signal);font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1}
+.timecard .a{text-align:right;min-width:0}
+.timecard .a b{display:block;font-family:var(--display);font-weight:600}
+.next{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.next b{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500}
+
+/* Le Cercle */
+.seg{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{flex:1;border:0;background:none;padding:9px;border-radius:9px;font-family:var(--display);font-weight:600;font-size:.9rem;color:var(--muted);cursor:pointer}
+.seg button[aria-selected=true]{background:var(--cobalt);color:var(--on-cobalt)}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.list li{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.list li.mine{border-color:var(--cobalt);box-shadow:inset 3px 0 0 var(--cobalt)}
+.list li.first .p{color:var(--signal)}
+.list .p{font-family:var(--mono);color:var(--muted);font-size:.85rem;font-weight:700}
+.list .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.list .t{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.list .t small{display:block;font-size:.68rem;color:var(--signal);font-weight:500}
+.you{font-size:.68rem;font-weight:600;color:var(--on-cobalt);background:var(--cobalt);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.empty{text-align:center;padding:24px 12px;border:1.5px dashed var(--line);border-radius:16px;color:var(--muted);background:var(--surface)}
+.empty b{display:block;color:var(--ink);font-family:var(--display);margin-bottom:4px}
+
+/* Tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;
+  padding:10px max(20px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));
+  background:linear-gradient(transparent, var(--paper) 40%)}
+.tabbar nav{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:5px;width:100%;max-width:440px;box-shadow:0 6px 24px rgba(14,20,48,.08)}
+.tabbar button{flex:1;border:0;background:none;border-radius:13px;padding:11px;font-family:var(--display);font-weight:600;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.tabbar button[aria-current=page]{background:var(--soft);color:var(--cobalt)}
+.tabbar svg{width:18px;height:18px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;font-weight:600;font-size:.9rem;z-index:50;white-space:nowrap}
+.notice{font-size:.85rem;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:16px 0 0}
+.vis{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;justify-content:center}
+.vis svg{width:100%;height:auto;max-height:230px;display:block}
+.vis svg text{font-family:var(--display)}
+.riddle small{display:block;color:var(--muted);font-size:.85rem;margin-top:6px}
+.diff{display:inline-flex;gap:3px;vertical-align:middle;margin-left:8px}
+.diff span{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.diff span.on{background:var(--signal)}
+.why{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:.95rem;margin:0}
+.why b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt);margin-bottom:4px;font-weight:500}
+.testbar{background:var(--signal);color:#fff;border-radius:12px;padding:9px 14px;font-size:.85rem;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.testbar button{border:0;background:rgba(255,255,255,.22);color:#fff;border-radius:8px;padding:5px 10px;font-weight:600;font-size:.8rem;cursor:pointer}
+.linkbtn{border:0;background:none;color:var(--muted);font-size:.85rem;text-decoration:underline;cursor:pointer;padding:6px;align-self:center}
+.tlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tlist button{width:100%;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 13px;cursor:pointer}
+.tlist .p{font-family:var(--mono);font-weight:700;color:var(--cobalt);font-size:.85rem}
+.tlist .f{font-weight:600}
+.tlist .f small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.tlist .r{font-family:var(--mono);font-size:.8rem;color:var(--muted);text-align:right}
+.tlist .r.ok{color:var(--signal);font-weight:700}
+.tlist li.today button{border-color:var(--cobalt)}
+/* Game: the whole puzzle fits one screen, no scrolling to reach the answer field */
+.app.playing{height:var(--vvh,100%);min-height:0;padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));overflow:hidden}
+.app.playing .top,.app.playing #soloNote{display:none!important}
+#vGame{gap:10px;min-height:0}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.gmeta{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+#vGame .clock{font-size:clamp(2.1rem,11vw,2.7rem)}
+#vGame .vis{flex:1 1 0;min-height:90px;padding:8px}
+#vGame .vis svg{height:100%;max-height:none;width:100%}
+#vGame .riddle{flex:0 1 auto;min-height:3.2em;overflow-y:auto;padding:12px 14px;font-size:clamp(1rem,4.3vw,1.12rem);line-height:1.4}
+#vGame .vis[hidden] + .riddle{flex:0 1 auto;font-size:clamp(1.05rem,4.6vw,1.2rem)}
+#vGame .answer{margin-top:auto;gap:6px;flex:none}
+#vGame .doubt{min-height:1.2em;font-size:.78rem}
+.arow{display:flex;gap:8px}
+.arow input{flex:1;min-width:0;padding:13px 14px}
+.arow .btn{width:56px;flex:none;padding:0;display:grid;place-items:center;border-radius:14px}
+.score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.score .t{font-family:var(--mono);font-weight:700;font-size:2.4rem;color:var(--signal);font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1}
+.solution{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.svis{background:var(--paper);border-radius:12px;padding:8px;display:flex;justify-content:center;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:12px 12px}
+.svis svg{width:100%;height:auto;max-height:220px;display:block}
+.svis svg text{font-family:var(--display)}
+.sq{margin:0;font-size:.9rem;color:var(--muted)}
+.sans{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:var(--soft)}
+.sans b{font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--cobalt);text-align:right}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:st}
+.steps li{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:.95rem;line-height:1.45;counter-increment:st}
+.steps li::before{content:counter(st);width:24px;height:24px;border-radius:50%;border:1.5px solid var(--cobalt);color:var(--cobalt);display:grid;place-items:center;font-family:var(--mono);font-size:.72rem;font-weight:700;margin-top:1px}
+.steps.single li{grid-template-columns:1fr}.steps.single li::before{display:none}
+.tries{margin:0;font-size:.85rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.tries span{font-family:var(--mono);color:var(--signal)}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* Ajouts pour la version en ligne */
+.pw{display:flex;flex-direction:column;gap:10px}
+.err{color:var(--signal);font-size:.9rem;min-height:1.2em;margin:0}
+.modes{display:flex;gap:8px;justify-content:center;font-size:.9rem;color:var(--muted)}
+.modes button{background:none;border:0;padding:4px 2px;color:var(--cobalt);text-decoration:underline;cursor:pointer}
+.app.playing .install{display:none}
+.install{font-size:.85rem;color:var(--muted);text-align:center;margin:12px 0 0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="cg-glyph" viewBox="0 0 120 120">
+    <rect x="53" y="12" width="14" height="9" rx="3" fill="var(--cobalt)"/>
+    <path d="M86 42.1 A34 34 0 1 0 86 85.9" fill="none" stroke="var(--cobalt)" stroke-width="13" stroke-linecap="round"/>
+    <line x1="60" y1="64" x2="96" y2="64" stroke="var(--cobalt)" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="60" cy="64" r="9" fill="var(--signal)"/>
+  </symbol>
+  <symbol id="cg-icon" viewBox="0 0 120 120">
+    <rect width="120" height="120" fill="#2d3cf0"/>
+    <g stroke="#ffffff" stroke-opacity=".08" stroke-width="1"><path d="M0 20H120M0 40H120M0 60H120M0 80H120M0 100H120M20 0V120M40 0V120M60 0V120M80 0V120M100 0V120"/></g>
+    <rect x="53" y="14" width="14" height="9" rx="3" fill="#fff"/>
+    <path d="M86 42.1 A34 34 0 1 0 86 85.9" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+    <line x1="60" y1="64" x2="96" y2="64" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="60" cy="64" r="9" fill="#ff5a36"/>
+  </symbol>
+  <symbol id="cg-axes" viewBox="0 0 120 120">
+    <line x1="14" y1="78" x2="106" y2="78" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+    <line x1="42" y1="106" x2="42" y2="14" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M100 72 L108 78 L100 84 M36 20 L42 12 L48 20" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="42" y1="38" x2="80" y2="38" stroke="var(--cobalt)" stroke-width="3" stroke-dasharray="4 5"/>
+    <line x1="80" y1="78" x2="80" y2="38" stroke="var(--cobalt)" stroke-width="3" stroke-dasharray="4 5"/>
+    <circle cx="80" cy="38" r="10" fill="var(--signal)"/>
+  </symbol>
+</defs></svg>
+
+<canvas id="fx"></canvas>
+<div class="count" id="count" hidden><b id="countN">3</b></div>
+
+<div class="app">
+  <div class="top">
+    <div class="wm" aria-label="Cogito">cogit<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#cg-glyph"/></svg></div>
+    <div class="right">
+      <span class="chipd" id="dateTag"></span>
+      <button class="me" id="chip" hidden title="Se déconnecter"><span class="av" id="chipAv"></span><span id="chipName"></span></button>
+    </div>
+  </div>
+
+  <!-- Accueil (première visite) -->
+  <section class="view" id="vWelcome" hidden>
+    <div class="hero">
+      <svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><use href="#cg-icon"/></svg>
+      <div class="word">cogito<i>.</i></div>
+      <p class="lede" style="font-size:1.1rem;color:var(--ink)">Je pense, donc je chronomètre.</p>
+    </div>
+    <ul class="rules">
+      <li><i>00</i><span>Chaque jour à minuit, une nouvelle pensée à résoudre.</span></li>
+      <li><i>+30</i><span>Le chrono part dès que tu appuies. Chaque doute coûte 30 secondes.</span></li>
+      <li><i>1er</i><span>Le plus rapide du jour mène le Cercle.</span></li>
+    </ul>
+    <form id="nameForm" class="pw" style="margin-top:auto">
+      <label class="num" for="nameInput">Ton nom de penseur</label>
+      <input type="text" id="nameInput" maxlength="20" autocomplete="username" placeholder="ex. Tata Lucie" required>
+      <label class="num" for="passInput">Ton mot de passe</label>
+      <input type="password" id="passInput" maxlength="100" minlength="4" autocomplete="current-password" placeholder="4 caractères minimum" required>
+      <p class="err" id="enterErr" aria-live="polite"></p>
+      <button class="btn" type="submit" id="nameBtn">Entrer dans le Cercle</button>
+      <p class="fine center" id="enterHint">Première fois ? Choisis un pseudo et un mot de passe, ton compte est créé. Déjà venu ? Tape les mêmes.</p>
+    </form>
+  </section>
+
+  <!-- Pensée du jour, pas encore commencée -->
+  <section class="view" id="vHome" hidden>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <p class="num" id="homeNum">Pensée n°1</p>
+      <h1 class="big">La pensée du jour t'attend.</h1>
+      <p class="lede">Tes amis ont la même énigme aujourd'hui. Le plus rapide gagne.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="sSolved">0</b><small id="sSolvedL">penseur l'a résolue</small></div>
+      <div class="stat"><b id="sBest">--:--</b><small>meilleur temps</small></div>
+    </div>
+    <div class="axes"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#cg-axes"/></svg></div>
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
+      <button class="btn" id="startBtn">Commencer à penser</button>
+      <p class="fine center">Le chrono démarre dès que tu appuies. Une seule tentative par jour.</p>
+      <button class="linkbtn" data-opentest hidden>Mode test : essayer toutes les pensées</button>
+    </div>
+  </section>
+
+  <!-- Énigme en cours -->
+  <section class="view" id="vGame" hidden>
+    <div class="testbar" data-testbar hidden><span>Mode test · hors Cercle</span><button data-quit>Quitter</button></div>
+    <div class="ghead">
+      <div class="gmeta"><span class="num" id="gameNum"></span><span class="doubts" id="doubts">0 doute</span></div>
+      <div class="clock" id="clock">00:00.0</div>
+    </div>
+    <div class="vis" id="vis" hidden></div>
+    <div class="riddle" id="riddle"></div>
+    <form class="answer" id="answerForm">
+      <p class="doubt" id="feedback" aria-live="polite"></p>
+      <div class="arow">
+        <input type="text" id="answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Ta réponse…" enterkeyhint="send" aria-label="Ta réponse">
+        <button class="btn" type="submit" aria-label="Valider"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Résultat -->
+  <section class="view" id="vDone" hidden>
+    <div class="testbar" data-testbar hidden><span>Mode test · hors Cercle</span><button data-quit>Quitter</button></div>
+    <p class="num" id="doneNum"></p>
+    <p class="win" id="winLine"></p>
+    <div class="score">
+      <span class="t" id="finalTime"></span>
+      <span class="fine" id="finalDetail"></span>
+    </div>
+    <article class="solution">
+      <p class="num">La solution</p>
+      <div class="svis" id="sVis" hidden></div>
+      <p class="sq" id="sQ"></p>
+      <div class="sans"><span class="fine">Réponse</span><b id="answerShow"></b></div>
+      <ol class="steps" id="steps"></ol>
+      <p class="tries" id="tries" hidden></p>
+    </article>
+    <div style="display:flex;flex-direction:column;gap:6px" id="miniWrap">
+      <p class="num">Le Cercle · aujourd'hui</p>
+      <ol class="list" id="miniList"></ol>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button class="btn" id="shareBtn">Partager mon temps</button>
+      <button class="ghost" id="toBoard">Voir tout le Cercle</button>
+    </div>
+    <div class="next" id="nextWrap"><span>Nouvelle pensée à minuit, dans</span><b id="nextIn"></b></div>
+    <button class="linkbtn" data-opentest hidden>Mode test : essayer toutes les pensées</button>
+  </section>
+
+  <!-- Mode test -->
+  <section class="view" id="vTest" hidden>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <p class="num">Pour tester</p>
+      <h1 class="big">Mode test</h1>
+      <p class="lede">Joue n'importe quelle pensée, autant de fois que tu veux. Ces parties ne comptent pas pour le Cercle.</p>
+    </div>
+    <ol class="tlist" id="tlist"></ol>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button class="ghost" id="resetToday">Rejouer la vraie pensée du jour</button>
+      <p class="fine center" id="resetNote">Efface ton temps du jour dans le Cercle pour refaire le vrai parcours.</p>
+    </div>
+    <button class="linkbtn" data-quit>Revenir au jeu</button>
+  </section>
+
+  <!-- Le Cercle -->
+  <section class="view" id="vBoard" hidden>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <p class="num" id="boardNum"></p>
+      <h1 class="big">Le Cercle</h1>
+      <p class="lede">Les temps du jour, du plus rapide au plus lent.</p>
+    </div>
+    <div class="seg" role="tablist">
+      <button role="tab" id="segToday" aria-selected="true">Aujourd'hui</button>
+      <button role="tab" id="segYday" aria-selected="false">Hier</button>
+    </div>
+    <ol class="list" id="list"></ol>
+    <div class="empty" id="boardEmpty" hidden></div>
+    <p class="fine center" id="boardNote"></p>
+  </section>
+
+  <p class="notice" id="soloNote" hidden>Pas de connexion au Cercle pour le moment. Vérifie ton réseau, la page réessaie toute seule.</p>
+  <p class="install" id="installHint" hidden></p>
+</div>
+
+<div class="tabbar" id="tabbar"><nav>
+  <button id="tabPlay" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16.5 8.5A6.5 6.5 0 1 0 16.5 17.5"/><path d="M12 13h5M10.5 3.5h3"/></svg>Pensée</button>
+  <button id="tabBoard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>Le Cercle</button>
+</nav></div>
+<div class="toast" id="toast" hidden></div>
+<script src="/app.js" defer></script>
+</body>
+</html>
